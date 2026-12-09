@@ -12,4 +12,4 @@ My best subs to GPUMODE leaderboards.
 | A100 Matmul | [matmul_v2_a100.py](matmul_v2_a100.py) | 598.016 µs |
 | A100 Matmul (Helion) | [matmul_v2_a100_helion.py](matmul_v2_a100_helion.py) | 609.621 µs |
 
-*i tried using helion for stuff but was too incompetent to get it to reach maximal scores.*
+*i tried using helion for stuff but struggled to get it to reach maximal scores.*
