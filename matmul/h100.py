@@ -435,4 +435,3 @@ def custom_kernel(data: input_t) -> output_t:
         LAUNCHERS[key] = Launcher(*launch(a, b, c, **cfg), data)
     LAUNCHERS[key](data)
     return c
-

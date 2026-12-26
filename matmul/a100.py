@@ -1,3 +1,18 @@
+"""FP16 matmul for A100 (sm_80) in Triton Gluon: mma_v2 tensor cores, ldmatrix operands, cp.async copies.
+
+Ranked shape 4096x5120x4096 (ranked_kernel, 108 CTAs = one per SM, 8 warps):
+- Each CTA computes five 128x256 body tiles (540 tiles cover rows 0-3455) and then one 160x192 piece of the last
+  640 rows (cold_tail), so every SM carries the same work.
+- K runs in order in steps of 64 through a 3-slot shared-memory ring (A 128x64, B 64x256 per slot); every step
+  is four K=16 quarters of 32 mma.sync per warp into fp32 accumulators, so the result is bitwise equal to cuBLAS.
+- The copy ring keeps running across tile seams: the last steps of a tile already fetch the next tile, and the
+  last body tile fetches the first three tail steps.
+- A finished tile is stored in four 32-row pieces through a 16 KiB staging buffer (coalesced 16-byte stores).
+- The PTX passes below reorder what Triton emits for this kernel without changing what it computes; each one
+  raises if the PTX it expects is not there.
+
+Every other shape runs gemm_kernel, a plain cp.async ring kernel with per-shape tiles (CONFIGS).
+"""
 import collections
 import functools
 import hashlib
@@ -617,4 +632,3 @@ def custom_kernel(data):
     a, b, c = data
     launcher(a.shape[0], b.shape[1], a.shape[1])(a, b, c)
     return c
-
