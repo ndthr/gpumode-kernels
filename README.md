@@ -14,4 +14,4 @@ My best submissions to the GPU MODE PMPP v3 leaderboards (`ndthrv`), top 5 only.
 | vectoradd | A100 | [vectoradd/a100.py](vectoradd/a100.py) | 889.86 µs | #1 |
 | vectoradd | H100 | [vectoradd/h100.py](vectoradd/h100.py) | 519.93 µs | #1 |
 
-Each file is the exact `submission.py` behind that leaderboard entry.
+Each file is the `submission.py` behind that leaderboard entry (module docstrings removed).
